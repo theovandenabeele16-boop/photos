@@ -15,4 +15,8 @@ class Album extends Model
         return $this->hasMany(Photo::class, "album_id"); //SELECT * FROM personne here id=$this->idRealisateur;
         //$this 
     }
+
+    public function users() {
+        return $this->belongsTo(User::class);
+    }
 }

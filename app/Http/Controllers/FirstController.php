@@ -20,4 +20,5 @@ class FirstController extends Controller
         $photos = Photo::all();
         return view('album', compact('photos'));
     }
+
 }
