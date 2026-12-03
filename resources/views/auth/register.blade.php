@@ -1,6 +1,8 @@
 @extends('temlog')
 
 @section('content')
+<div class="container register">
+
     <h1>Inscription</h1>
 
     @if ($errors->any())
@@ -11,15 +13,17 @@
         </ul>
     @endif
 
-    <form method="POST" action="{{ route('register') }}">
+    <form class="form_register" method="POST" action="{{ route('register') }}" >
         @csrf
-        <input type="text" name="name" value="{{ old('name') }}" placeholder="Nom" required><br>
-        <input type="email" name="email" value="{{ old('email') }}" placeholder="Email" required><br>
-        <input type="password" name="password" placeholder="Mot de passe" required><br>
-        <input type="password" name="password_confirmation" placeholder="Confirmer le mot de passe" required><br>
+        <input type="text" name="name" value="{{ old('name') }}" placeholder="nom" required><br><br>
+        <input type="email" name="email" value="{{ old('email') }}" placeholder="email" required><br><br>
+        <input type="password" name="password" placeholder="mot de passe" required><br><br>
+        <input type="password" name="password_confirmation" placeholder="confirmer le mot de passe" required><br><br>
         <button type="submit">S'inscrire</button>
     </form>
 
-    <a href="{{ route('login') }}">Déjà un compte ?</a>
+    <a id="compte" href="{{ route('login') }}">Déjà un compte ?</a>
+
+</div>
 
 @endsection

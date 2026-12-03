@@ -1,0 +1,159 @@
+html{
+    background: #F3C8DD;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+
+    font-family:Verdana, Geneva, Tahoma, sans-serif;
+}
+
+
+/* -----------------INDEX----------------------- */
+
+
+.salut {
+    padding: 10px 0px;
+    color: #3A345B;
+}
+
+.connexion {
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(2, 1fr);
+    grid-template-areas: "pc ac"
+                         "pi ai";
+
+    padding-left: 70px;
+}
+
+.liensindex {
+    display:flex;
+    align-items: center;
+
+    text-decoration: none;
+    color: #71557A;
+}
+
+
+#p_connexion {
+    grid-area: pc;
+}
+
+#a_connexion {
+    grid-area: ac;
+}
+
+#p_inscription {
+    grid-area: pi;
+}
+
+#a_inscription {
+    grid-area: ai;
+}
+
+
+/* ------------------LOGIN---------------------- */
+
+/* #F3C8DD; */
+
+.login {
+    text-align: center;
+}
+
+.form_login {
+    margin-bottom:20px;
+}
+
+
+.form_login input[type = 'email']{
+    padding: 10px;
+    border-radius: 20px;
+
+    border-color: #3A345B;
+    color:#3A345B;
+    background-color: white;
+}
+
+.form_login input[type = 'password']{
+    padding: 10px;
+    border-radius: 20px;
+
+    border-color: #3A345B;
+    color:#3A345B;
+    background-color: white;
+}
+
+.remember {
+    margin:2%;
+}
+
+.form_login input[type = 'submit']{
+    padding: 10px;
+    border-radius: 20px;
+
+    border-color: white;
+    color: white;
+    background-color: #3A345B;
+}
+
+#register a {
+    font-size: 15px;
+    text-decoration: none;
+    padding:8px;
+    border-radius: 20px;
+
+    border: 2px solid white;
+    color: white;
+    background-color: #D183A9;
+}
+
+
+/* ------------------REGISTER---------------------- */
+
+.register {
+    text-align: center;
+}
+
+.form_register input[type = 'text']{
+    padding: 10px;
+    border-radius: 20px;
+
+    border-color: #3A345B;
+    color:#3A345B;
+    background-color: white;
+}
+
+.form_register input[type = 'email']{
+    padding: 10px;
+    border-radius: 20px;
+
+    border-color: #3A345B;
+    color:#3A345B;
+    background-color: white;
+}
+
+.form_register input[type = 'password']{
+    padding: 10px;
+    border-radius: 20px;
+
+    border-color: #3A345B;
+    color:#3A345B;
+    background-color: white;
+}
+
+.form_register button[type = 'submit']{
+    padding: 10px;
+    border-radius: 20px;
+
+    border-color: white;
+    color: white;
+    background-color: #3A345B;
+}
+
+#compte {
+    margin-top:10px;
+    text-decoration: none;
+    color:#71557A;
+}
