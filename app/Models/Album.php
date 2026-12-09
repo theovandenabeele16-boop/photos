@@ -7,16 +7,14 @@ use Illuminate\Database\Eloquent\Model;
 class Album extends Model
 {
     protected $table = "albums";
-
     public $timestamps = false;
+    protected $fillable = ['user_id', 'titre', 'creation'];
 
-    //un album a autant de photos
     public function photos() {
-        return $this->hasMany(Photo::class, "album_id"); //SELECT * FROM personne here id=$this->idRealisateur;
-        //$this 
+        return $this->hasMany(Photo::class, "album_id");
     }
 
-    public function users() {
+    public function user() {   // renommé : users() -> user()
         return $this->belongsTo(User::class);
     }
 }

@@ -1,10 +1,35 @@
 @extends('app')
 @section('content')
 
-<form method="post">
+@if ($errors->any())
+    <ul>
+        @foreach ($errors->all() as $error)
+            <li>{{ $error }}</li>
+        @endforeach
+    </ul>
+@endif
+
+<form method="post" action="{{ route('photoadd') }}" enctype="multipart/form-data">
     @csrf
-    <input type="text" name="Titre" placeholder="titre" value="{{ old('titre') }}">
+
+    <input type="text" name="titre" placeholder="titre" value="{{ old('titre') }}" required>
     <br>
-    <input type="text" name="image" required placeholder="url de l'image"value="{{ old('image') }}">
+    <input type="file" name="image" accept="image/*" required>
     <br>
+    <input type="number" name="note" min="0" max="5" placeholder="max 5" value="{{ old('note') }}" required style="width:100px;">
+    <br>
+
+    <select name="album_id">
+        <option value="">— Aucun album —</option>
+        @foreach ($albums as $album)
+            <option value="{{ $album->id }}" @selected(old('album_id') == $album->id)>
+                {{ $album->titre }}
+            </option>   
+        @endforeach
+    </select>
+    <br>
+
+    <input type="submit" value="Ajouter la photo">
 </form>
+
+@endsection

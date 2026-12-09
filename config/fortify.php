@@ -73,10 +73,10 @@ return [
     |
     */
 
-    'home' => '/index',
+    'home' => '/',
 
     'redirects' => [
-        'logout' => '/index',
+        'logout' => '/login',
     ],
 
     /*

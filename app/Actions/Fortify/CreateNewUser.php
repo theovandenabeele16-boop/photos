@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Laravel\Fortify\Contracts\CreatesNewUsers;
+use App\Models\Album;
 
 class CreateNewUser implements CreatesNewUsers
 {
@@ -34,10 +35,20 @@ class CreateNewUser implements CreatesNewUsers
             'password' => $this->passwordRules(),
         ])->validate();
 
-        return User::create([
+        $user = User::create([
             'name' => $input['name'],
             'email' => $input['email'],
             'password' => Hash::make($input['password']),
         ]);
+
+        foreach (['Album 1', 'Album 2'] as $titre) {
+            Album::create([
+                'titre'    => $titre,
+                'creation' => now()->toDateString(),
+                'user_id'  => $user->id,
+            ]);
+        }
+
+    return $user;
     }
 }

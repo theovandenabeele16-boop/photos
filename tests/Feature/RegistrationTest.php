@@ -17,7 +17,7 @@ class RegistrationTest extends TestCase
             ->assertSee('<button type="submit">S\'inscrire</button>', false);
     }
 
-    public function test_valid_registration_creates_a_user_and_redirects_to_index(): void
+    public function test_valid_registration_creates_a_user_and_redirects_to_application(): void
     {
         $response = $this->post('/register', [
             'name' => 'Example User',
@@ -26,7 +26,7 @@ class RegistrationTest extends TestCase
             'password_confirmation' => 'password123',
         ]);
 
-        $response->assertRedirect('/index');
+        $response->assertRedirect('/');
         $this->assertDatabaseHas('users', [
             'name' => 'Example User',
             'email' => 'example@example.com',

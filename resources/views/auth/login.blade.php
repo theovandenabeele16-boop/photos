@@ -22,7 +22,7 @@
             Remember me<input type="checkbox" name="remember"   /><br />
         </div>
 
-        <a href="{{ route('index') }}"><input type="submit" /></a><br />
+        <a href="{{ route('login') }}"><input type="submit" /></a><br />
     </form>
 
     <div id="register">
