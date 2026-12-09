@@ -2,18 +2,20 @@
 @section('content')
 
 @forelse ($albums as $album )
-    <h1>{{ $album->titre }}</h1>
+    <h1 id="titre_album">{{ $album->titre }}</h1>
 
+<div class="container album">
     @forelse ($album->photos as $photo)
-    <figure>
-        <img src="{{ $photo->url }}" alt="{{ $photo->titre }}" width="300" referrerpolicy="no-referrer">
-        <figcaption>{{ $photo->titre }} (note : {{ $photo->note }}/5)</figcaption>
-    </figure>
+    <div class="posts">
+        <img id="image_album" src="{{ $photo->url }}" alt="{{ $photo->titre }}" width="300" referrerpolicy="no-referrer">
+        <figcaption id="caption_album">{{ $photo->titre }} (note : {{ $photo->note }}/5)</figcaption>
+    </div>
 
     @empty
     <p>Cet album est vide.</p>
 
     @endforelse
+</div>
 
 @empty
     <p>Pas d'album pour le moment</p>
