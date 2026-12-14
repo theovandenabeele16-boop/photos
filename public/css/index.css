@@ -44,6 +44,8 @@ nav > a {
 }
 
 
+
+
 /* -----------------INDEX----------------------- */
 
 
@@ -193,6 +195,42 @@ nav > a {
 }
 
 
+/* ------------------TOUTES LES PAGES DU NAV---------------------- */
+
+.select {
+    font-family:Verdana, Geneva, Tahoma, sans-serif;
+    padding: 5px;
+    border-radius: 20px;
+    color:#F3C8DD;
+    background-color:#71557A;
+}
+
+.nav_secondaire {
+    display:flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.titre_page {
+    color:#71557A;
+}
+
+.réinitialiser {
+    text-decoration: none;
+    font-size: smaller;
+    color:#3A345B
+}
+
+.input_text {
+    padding: 5px;
+    border-radius: 20px;
+
+    border-color: #3A345B;
+    color:#3A345B;
+    background-color: white;
+}
+
+
 /* ------------------ALBUM---------------------- */
 
 #titre_album {
@@ -241,3 +279,6 @@ nav > a {
     color: #3A345B;
     background-color: #F3C8DD;
 }
+
+
+/* ------------------RECHERCHE---------------------- */

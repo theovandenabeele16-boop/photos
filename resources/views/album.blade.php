@@ -1,8 +1,11 @@
 @extends('app')
 @section('content')
 
+<div class="nav_secondaire">
+<h1 class="titre_page"> Albums </h1>
+
 <form method="get" action="{{ route('album') }}" class="recherche">
-    <select name="album" onchange="this.form.submit()">
+    <select class="select" name="album" onchange="this.form.submit()">
         <option value="">Tous les albums</option>
         @foreach ($choixAlbums as $choix)
             <option value="{{ $choix->id }}" @selected(request('album') == $choix->id)>
@@ -11,13 +14,14 @@
         @endforeach
     </select>
 
-    <select name="tri" onchange="this.form.submit()">
+    <select class="select" name="tri" onchange="this.form.submit()">
         <option value="recent" @selected(request('tri', 'recent') == 'recent')>Plus récent</option>
         <option value="ancien" @selected(request('tri') == 'ancien')>Moins récent</option>
     </select>
 
-    <a href="{{ route('album') }}">Réinitialiser</a>
+    <a class="réinitialiser" href="{{ route('album') }}">Réinitialiser</a>
 </form>
+</div>
 
 @forelse ($albums as $album)
     <h1 id="titre_album">{{ $album->titre }}</h1>

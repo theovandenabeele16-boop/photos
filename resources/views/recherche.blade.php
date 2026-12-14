@@ -1,6 +1,9 @@
 @extends('app')
 @section('content')
 
+<div class="nav_secondaire">
+<h1 class="titre_page"> Recherche </h1>
+
 @if ($errors->any())
     <ul>
         @foreach ($errors->all() as $error)
@@ -10,16 +13,16 @@
 @endif
 
 <form method="get" action="{{ route('recherche') }}" class="recherche">
-    <input type="text" name="q" placeholder="titre de la photo" value="{{ request('q') }}">
+    <input class="input_text" type="text" name="q" placeholder="titre de la photo" value="{{ request('q') }}">
 
-    <select name="tag">
+    <select class="select" name="tag">
         <option value="">Tous les tags</option>
         @foreach ($tags as $tag)
             <option value="{{ $tag->nom }}" @selected(request('tag') == $tag->nom)>#{{ $tag->nom }}</option>
         @endforeach
     </select>
 
-    <select name="tri">
+    <select class="select" name="tri">
         <option value="">Plus récentes d'abord</option>
         <option value="note_desc" @selected(request('tri') == 'note_desc')>Meilleure note d'abord</option>
         <option value="note_asc" @selected(request('tri') == 'note_asc')>Moins bonne note d'abord</option>
@@ -28,8 +31,9 @@
     </select>
 
     <input type="submit" value="Rechercher">
-    <a href="{{ route('recherche') }}">Réinitialiser</a>
+    <a class="réinitialiser" href="{{ route('recherche') }}">Réinitialiser</a>
 </form>
+</div>
 
 <div class="container album">
     @forelse ($photos as $photo)
