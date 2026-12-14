@@ -5,7 +5,6 @@
     <title>Album Photo</title>
     <link rel="stylesheet" href="app.css">
     <link rel="stylesheet" href="{{ URL::asset('css/index.css') }}">
-
 </head>
 
 <header>
@@ -23,5 +22,17 @@
 
 <body class="container">
     @yield('content')
+
+    <script>
+
+    document.addEventListener('click', (e) => {
+        const img = e.target.closest('.posts img');
+        document.querySelectorAll('.posts img.zoom').forEach((i) => i !== img && i.classList.remove('zoom'));
+        if (img) img.classList.toggle('zoom');
+    });
+
+    </script>
+    
+</body>
 </body>
 </html>

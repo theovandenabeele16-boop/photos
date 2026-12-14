@@ -27,24 +27,22 @@
         @forelse ($album->photos as $photo)
 
             <div class="posts">
-                <img id="image_album" src="{{ $photo->url }}" alt="{{ $photo->titre }}" width="300">
+                <img id="image_album" src="{{ $photo->url }}" alt="{{ $photo->titre }}">
                 <div id="caption_album">{{ $photo->titre }} (note : {{ $photo->note }}/5)</div>
+                <br>
 
-                @if ($photo->tags->isNotEmpty())
                     <div class="tags">
                         @foreach ($photo->tags as $tag)
                             <span>#{{ $tag->nom }}</span>
                         @endforeach
                     </div>
 
-                    <form method="post" action="{{ route('photodelete', $photo) }}">
+                    <form method="post" action="{{ route('photodelete', $photo) }}" onsubmit="return confirm('Supprimer cette photo ?')">
                         @csrf
                         @method('DELETE')
                         <button type="submit" class="supprimer">Supprimer</button>
                     </form>
-                @endif
-
-            </div>
+                </div>
 
         @empty
             <p>Cet album est vide.</p>
@@ -65,7 +63,7 @@
 
             <div class="posts">
                 <img id="image_album" src="{{ $photo->url }}" alt="{{ $photo->titre }}" width="300">
-                <div id="caption_album">{{ $photo->titre }} (note : {{ $photo->note }}/5)</div>
+                <div id="caption_album">{{ $photo->titre }} (note : {{ $photo->note }}/5)
 
                 @if ($photo->tags->isNotEmpty())
                     <div class="tags">
@@ -75,8 +73,8 @@
                         @endforeach
 
                     </div>
-
                 @endif
+                
             </div>
         @endforeach
     </div>
