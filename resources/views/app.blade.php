@@ -10,9 +10,10 @@
 
 <header>
 <nav id="main-menu">
-    <a href='#'> Recherche </a>
-    <a href={{ route('album') }}> Albums </a>
-    {{-- <a href={{ route('creerphoto') }}> Ajouter des photos </a> --}}
+    <a href="{{ route('recherche') }}"> Recherche </a>   
+    <a href="{{ route('album') }}"> Albums </a>
+    <a href="{{ route('photoadd') }}"> Ajouter des photos </a>
+    <a href="{{ route('albumadd') }}"> Creer un album</a>
 </nav>
 
 <nav id="user-menu">

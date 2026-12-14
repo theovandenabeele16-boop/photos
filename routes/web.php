@@ -23,4 +23,8 @@ Route::post('/photoadd', [FirstController::class, 'photoadd'])
 Route::get('/albumadd', [FirstController::class, 'formulairealbum'])->name('albumadd');
 Route::post('/albumadd', [FirstController::class, 'albumadd'])->name('albumadd');
 
-});
+Route::delete('/photo/{photo}', [FirstController::class, 'photodelete'])->name('photodelete');
+
+Route::get('/recherche', [FirstController::class, 'recherche'])->name('recherche');
+
+}); 

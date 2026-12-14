@@ -226,3 +226,18 @@ nav > a {
     padding: 5px 0px 15px 15px;
     color:#F3C8DD;
 }
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0px 15px 15px 15px;
+}
+
+.tags span {
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 13px;
+    color: #3A345B;
+    background-color: #F3C8DD;
+}

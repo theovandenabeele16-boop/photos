@@ -29,6 +29,9 @@
     </select>
     <br>
 
+    <input type="text" name="tags" placeholder="tags séparés par des virgules" value="{{ old('tags') }}">
+    <br>
+
     <input type="submit" value="Ajouter la photo">
 </form>
 

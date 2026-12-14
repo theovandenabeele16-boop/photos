@@ -12,4 +12,8 @@ class Photo extends Model
     public function album() {
         return $this->belongsTo(Album::class, "album_id"); //SELECT * FROM film WHERE idRealisateur=$this->id
     }
+
+    public function tags() {
+        return $this->belongsToMany(Tag::class, 'possede_tag');
+    }
 }
