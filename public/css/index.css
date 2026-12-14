@@ -246,23 +246,51 @@ nav > a {
     gap:20px;
 
     max-width: 1000px;
-    align-items: center;
-    justify-content: space-between;
 }
 
 .posts {
+    display: flex;
+    flex-direction: column;
     border-radius: 20px;
-    background-color:#71557A;
+    background-color: #71557A;
+
+    position: relative;
 }
 
 #image_album {
+    display: block;
+    margin: 0 auto;
     padding: 15px;
-    justify-content: center;
 }
 
-#caption_album {
-    padding: 5px 0px 15px 15px;
-    color:#F3C8DD;
+.posts img:not(.zoom) {
+    width: 350px;
+    height: 350px;
+    object-fit: cover;
+}
+
+.posts form {
+    margin-top: auto;   /* colle le bouton en bas de la carte */
+}
+
+.supprimer {
+    margin: 0px 15px 15px 15px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 2px solid #F3C8DD;
+    color: #F3C8DD;
+    background-color: transparent;
+    cursor: pointer;
+
+    position: absolute;
+    right: 15px;
+    bottom: 15px;
+    margin: 0;
+}
+
+.supprimer:hover {
+    color: #3A345B;
+    background-color: #F3C8DD;
 }
 
 .tags {
@@ -280,5 +308,29 @@ nav > a {
     background-color: #F3C8DD;
 }
 
+#caption_album {
+    padding-left: 15px;
+    color :#F3C8DD;
+}
 
-/* ------------------RECHERCHE---------------------- */
+
+/* ------------Pour le JS---------- */
+
+.posts img {
+    cursor: zoom-in;
+}
+
+.posts img.zoom {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+    width: auto;
+    height: auto;
+    max-width: 90vw;
+    max-height: 90vh;
+    cursor: zoom-out;
+    box-shadow: 0 0 0 100vmax rgba(58, 52, 91, 0.92);
+}
+
