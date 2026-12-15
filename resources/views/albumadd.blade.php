@@ -1,20 +1,22 @@
 @extends('app')
 @section('content')
 
-<h1 class="titre_page"> Créer un album </h1>
+<h1 id="titre_album">Créer un album</h1>
 
 @if ($errors->any())
-    <ul>
+    <ul class="erreurs">
         @foreach ($errors->all() as $error)
             <li>{{ $error }}</li>
         @endforeach
     </ul>
 @endif
 
-<form method="post" action="{{ route('albumadd') }}">
+<form method="post" action="{{ route('albumadd') }}" class="formulaire">
     @csrf
-    <input class="input_text" type="text" name="titre" placeholder="nom de l'album" value="{{ old('titre') }}" required>
-    <br>
+
+    <label for="titre">Nom de l'album</label>
+    <input type="text" id="titre" name="titre" value="{{ old('titre') }}" required>
+
     <input type="submit" value="Créer l'album">
 </form>
 

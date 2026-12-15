@@ -16,7 +16,11 @@
 </nav>
 
 <nav id="user-menu">
-    <a href={{ route('logout') }}> Logout </a>
+    <p class="username">{{ Auth::user()->name }}</p>
+    <form action="{{route("logout")}}" method="post">
+        @csrf
+        <button class="logout-button" type="submit">Logout</button>
+    </form>
 </nav>
 </header>
 
@@ -32,7 +36,7 @@
     });
 
     </script>
-    
+
 </body>
 </body>
 </html>

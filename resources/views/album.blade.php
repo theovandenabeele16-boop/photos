@@ -2,8 +2,7 @@
 @section('content')
 
 <div class="nav_secondaire">
-<h1 class="titre_page"> Albums </h1>
-
+<h1 class="titre_page">Albums</h1>
 <form method="get" action="{{ route('album') }}" class="recherche">
     <select class="select" name="album" onchange="this.form.submit()">
         <option value="">Tous les albums</option>

@@ -174,4 +174,8 @@ public function recherche(Request $request)
         'tags'   => $tags,
     ]);
 }
+
+    public function logout() {
+        
+    }
 }

@@ -1,38 +1,38 @@
 @extends('app')
 @section('content')
 
-<h1 class="titre_page"> Ajouter des photos </h1>
+<h1 id="titre_album">Ajouter une photo</h1>
 
 @if ($errors->any())
-    <ul>
+    <ul class="erreurs">
         @foreach ($errors->all() as $error)
             <li>{{ $error }}</li>
         @endforeach
     </ul>
 @endif
 
-<form method="post" action="{{ route('photoadd') }}" enctype="multipart/form-data">
+<form method="post" action="{{ route('photoadd') }}" enctype="multipart/form-data" class="formulaire">
     @csrf
 
-    <input class="input_text" type="text" name="titre" placeholder="titre" value="{{ old('titre') }}" required>
-    <br>
-    <input type="file" name="image" accept="image/*" required>
-    <br>
-    <input class="input_text" type="number" name="note" min="0" max="5" placeholder="max 5" value="{{ old('note') }}" required style="width:100px;">
-    <br>
+    <label for="titre">Titre</label>
+    <input type="text" id="titre" name="titre" value="{{ old('titre') }}" required>
 
-    <select class="select" name="album_id">
-        <option value="">— Aucun album —</option>
+    <label for="image">Photo</label>
+    <input type="file" id="image" name="image" accept="image/*" required>
+
+    <label for="note">Note (de 0 à 5)</label>
+    <input type="number" id="note" name="note" min="0" max="5" value="{{ old('note') }}" required>
+
+    <label for="album_id">Album</label>
+    <select id="album_id" name="album_id">
+        <option value="">— Album par défaut —</option>
         @foreach ($albums as $album)
-            <option value="{{ $album->id }}" @selected(old('album_id') == $album->id)>
-                {{ $album->titre }}
-            </option>   
+            <option value="{{ $album->id }}" @selected(old('album_id') == $album->id)>{{ $album->titre }}</option>
         @endforeach
     </select>
-    <br>
 
-    <input class="input_text" type="text" name="tags" placeholder="tags séparés par des virgules" value="{{ old('tags') }}">
-    <br>
+    <label for="tags">Tags</label>
+    <input type="text" id="tags" name="tags" placeholder="vacances, mer, été" value="{{ old('tags') }}">
 
     <input type="submit" value="Ajouter la photo">
 </form>
